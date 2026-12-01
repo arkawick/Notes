@@ -1,0 +1,678 @@
+Target manifest SW labels not getting indexed for citrine
+Description
+
+When indexing of “a17-citrine-bpf“ branch, the QSSI and AMSS labels get indexed but target doesn’t.
+https://cmweb.ptc.sony.co.jp/builds/branch/a17-citrine-bpf/manifest/platform/systemmanifest
+
+
+Ticket content:
+    
+    
+I had triggered indexing on "a17-citrine-bpf" (system) at first:
+https://ci-tools.ptc.sony.co.jp/job/cmweb/job/run_commands/221/
+
+[
+    
+    Job details:
+        
+COMMANDS
+semi-colon separated django-admin commands for cmweb
+
+index_jenkins_job https://ci-cm.ptc.sony.co.jp/job/offbuild_a17-citrine-bpf_system --branch a17-citrine-bpf --manifest platform/systemmanifest --days 50.0
+
+CMWEB_MANIFEST
+default.xml
+
+Log:
+    
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /home/hudsonslave/workspace/****/run_commands/.virtualenv/bin/python -m pip install --upgrade pip
++ . ../.virtualenv/bin/activate
+++ '[' ../.virtualenv/bin/activate = /tmp/jenkins3618154144360397645.sh ']'
+++ deactivate nondestructive
+++ unset -f pydoc
+++ '[' -z '' ']'
+++ '[' -z '' ']'
+++ '[' -z '' ']'
+++ '[' -z '' ']'
+++ hash -r
+++ '[' -z '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ '[' '!' -d /home/hudsonslave/workspace/****/run_commands/.virtualenv ']'
+++ VIRTUAL_ENV=/home/hudsonslave/workspace/****/run_commands/.virtualenv
+++ '[' linux-gnu = cygwin ']'
+++ '[' linux-gnu = msys ']'
+++ export VIRTUAL_ENV
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/home/hudsonslave/workspace/****/run_commands/.virtualenv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ '[' x '!=' x ']'
++++ basename /home/hudsonslave/workspace/****/run_commands/.virtualenv
+++ VIRTUAL_ENV_PROMPT=.virtualenv
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -z '' ']'
+++ '[' '' '!=' '' ']'
+++ '[' '' '!=' '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(.virtualenv) '
+++ export PS1
+++ alias pydoc
+++ true
+++ hash -r
++ rm -f failed_commands
++ touch failed_commands
++ echo index_jenkins_job https://ci-cm.ptc.sony.co.jp/job/offbuild_a17-citrine-bpf_system --branch a17-citrine-bpf --manifest platform/systemmanifest --days 50.0
++ tr ';' '\n'
++ read line
++ echo '---- Executing index_jenkins_job https://ci-cm.ptc.sony.co.jp/job/offbuild_a17-citrine-bpf_system --branch a17-citrine-bpf --manifest platform/systemmanifest --days 50.0'
+---- Executing index_jenkins_job https://ci-cm.ptc.sony.co.jp/job/offbuild_a17-citrine-bpf_system --branch a17-citrine-bpf --manifest platform/systemmanifest --days 50.0
++ ./manage.py index_jenkins_job https://ci-cm.ptc.sony.co.jp/job/offbuild_a17-citrine-bpf_system --branch a17-citrine-bpf --manifest platform/systemmanifest --days 50.0 -v3 --traceback
+/home/hudsonslave/workspace/****/run_commands/.virtualenv/lib/python3.10/site-packages/coreapi/utils.py:5: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+2026-11-17 10:59:39,872 [INFO] index_jenkins_job: Found A17-CITRINE-BPF-261112-0625
+2026-11-17 10:59:41,148 [INFO] indexing: No about html file(s) found.
+2026-11-17 10:59:41,149 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: 8 projects
+2026-11-17 10:59:41,153 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: All projects indexed already
+2026-11-17 10:59:41,569 [INFO] index_jenkins_job: Found A17-CITRINE-BPF-261111-0631
+2026-11-17 10:59:42,908 [INFO] indexing: No about html file(s) found.
+2026-11-17 10:59:42,909 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261111-0631: 8 projects
+2026-11-17 10:59:42,911 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261111-0631: All projects indexed already
+2026-11-17 10:59:43,037 [INFO] index_jenkins_job: Found A17-CITRINE-BPF-261110-1406
+2026-11-17 10:59:44,389 [INFO] indexing: No about html file(s) found.
+2026-11-17 10:59:44,390 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261110-1406: 8 projects
+2026-11-17 10:59:44,393 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261110-1406: All projects indexed already
+2026-11-17 10:59:45,112 [INFO] index_label_commits: platform/systemmanifest A17-CITRINE-BPF-261110-1406: All commits indexed already
+2026-11-17 10:59:45,332 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261110-1406: decoupled git platform/vendor/semc/build/android-packages is not in manifest
+2026-11-17 10:59:45,342 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261110-1406: decoupled git platform/vendor/semc/build/composition-config-packages is not in manifest
+2026-11-17 10:59:45,651 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261110-1406: decoupled git platform/vendor/semc/build/android-mssi-packages is not in manifest
+2026-11-17 10:59:45,653 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261110-1406: decoupled git platform/vendor/semc/build/android-vendor-packages is not in manifest
+2026-11-17 10:59:45,657 [INFO] index_sublabels: platform/systemmanifest A17-CITRINE-BPF-261110-1406 A17-CITRINE-SM7950-LA1.0-BPF-261110-0658: Sublabel up-to-date
+2026-11-17 10:59:45,659 [INFO] index_sublabels: platform/systemmanifest A17-CITRINE-BPF-261110-1406 A17-QSSI-BPF-261008-2001: Sublabel up-to-date
+2026-11-17 10:59:45,884 [INFO] models: platform/amssmanifest A17-CITRINE-SM7950-LA1.0-BPF-261110-0658: all: None, commits: None, sub:    0, app: None
+2026-11-17 10:59:46,109 [INFO] models: platform/qssimanifest A17-QSSI-BPF-261008-2001: all: None, commits: None, sub:    0, app: None
+2026-11-17 10:59:46,113 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261110-1406: Adding sublabel commits
+2026-11-17 10:59:46,147 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/acpolicy-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,151 [INFO] indexing: [0/3]    3 commits from platform/acpolicy-sm7950
+2026-11-17 10:59:46,179 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/aop-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,181 [INFO] indexing: [0/2]    2 commits from platform/aop-sm7950
+2026-11-17 10:59:46,203 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/bootuefi-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,205 [INFO] indexing: [0/3]    3 commits from platform/bootuefi-sm7950
+2026-11-17 10:59:46,228 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/boot-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,232 [INFO] indexing: [0/3]    3 commits from platform/boot-sm7950
+2026-11-17 10:59:46,254 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/btfwm-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,256 [INFO] indexing: [0/2]    2 commits from platform/btfwm-sm7950
+2026-11-17 10:59:46,276 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/btfwo-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,278 [INFO] indexing: [0/2]    2 commits from platform/btfwo-sm7950
+2026-11-17 10:59:46,310 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/cdsp-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,312 [INFO] indexing: [0/3]    3 commits from platform/cdsp-sm7950
+2026-11-17 10:59:46,360 [INFO] indexing: [0/31]   31 commits from platform/amss-config
+2026-11-17 10:59:46,364 [WARNING] indexing: Discarded commit exists: <WalkEntry commit=b'60dba0b46fce891515b51022bf8d38ff24b80155', changes=[TreeChange(type='modify', old=TreeEntry(path=b'main.mk', mode=33188, sha=b'a544b0b2e1572f2e71746b52ba4ca0ddeff92d01'), new=TreeEntry(path=b'main.mk', mode=33188, sha=b'2ab9cb17862d2ba5b954e781820abda90dffa3f6')), TreeChange(type='modify', old=TreeEntry(path=b'subsys/aop_proc.mk', mode=33188, sha=b'3dce9a0b2a324a85a0d1be98b5bcb0a3b8953a2d'), new=TreeEntry(path=b'subsys/aop_proc.mk', mode=33188, sha=b'79e86a901a111524c3ec4661221001aef72cbcd8')), TreeChange(type='modify', old=TreeEntry(path=b'subsys/trustzone_images.mk', mode=33188, sha=b'628f15458c87c38f8c3af27408fda77dfc7db153'), new=TreeEntry(path=b'subsys/trustzone_images.mk', mode=33188, sha=b'bf7073b4158e7ce9832badafce17d734a79bbc19'))]>
+2026-11-17 10:59:46,379 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/cpucp-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,383 [INFO] indexing: [0/3]    3 commits from platform/cpucp-sm7950
+2026-11-17 10:59:46,403 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/hyp-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,406 [INFO] indexing: [0/3]    3 commits from platform/hyp-sm7950
+2026-11-17 10:59:46,428 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/adsp-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,431 [INFO] indexing: [0/3]    3 commits from platform/adsp-sm7950
+2026-11-17 10:59:46,455 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/metabuild-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,458 [INFO] indexing: [0/3]    3 commits from platform/metabuild-sm7950
+2026-11-17 10:59:46,486 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/mpss-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,490 [INFO] indexing: [0/6]    6 commits from platform/mpss-sm7950
+2026-11-17 10:59:46,522 [INFO] indexing: [0/8]    8 commits from platform/amssmanifest
+2026-11-17 10:59:46,524 [WARNING] indexing: Discarded commit exists: <WalkEntry commit=b'a800eb351689efd093bb6e034cc1761435d7b8f1', changes=[TreeChange(type='modify', old=TreeEntry(path=b'default.xml', mode=33188, sha=b'9423d1e1741154187c36d9376338aa6ba9bcc776'), new=TreeEntry(path=b'default.xml', mode=33188, sha=b'1e3bd039f3d2f7c76524ca4dcf20aa3941b6fa21')), TreeChange(type='modify', old=TreeEntry(path=b'upstreams/hq/static-manifest.xml', mode=33188, sha=b'68dd0a0762d3eae879476fca7df5f443c7f89dcf'), new=TreeEntry(path=b'upstreams/hq/static-manifest.xml', mode=33188, sha=b'bfdae475593fcbf4e5860af322ae86100761a3cf')), TreeChange(type='modify', old=TreeEntry(path=b'upstreams/hq/version', mode=33188, sha=b'20776fd1961de14edb390dd540f8e3e072aee69d'), new=TreeEntry(path=b'upstreams/hq/version', mode=33188, sha=b'6544f2baf78608e178104b004266fe94f3188933'))]>
+2026-11-17 10:59:46,540 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/soccp-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,543 [INFO] indexing: [0/3]    3 commits from platform/soccp-sm7950
+2026-11-17 10:59:46,568 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/tfa-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,571 [INFO] indexing: [0/3]    3 commits from platform/tfa-sm7950
+2026-11-17 10:59:46,591 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/tme-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,594 [INFO] indexing: [0/3]    3 commits from platform/tme-sm7950
+2026-11-17 10:59:46,629 [INFO] indexing: [0/2]    2 commits from tools/hexagon-21
+2026-11-17 10:59:46,660 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/tzapps-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,663 [INFO] indexing: [0/3]    3 commits from platform/tzapps-sm7950
+2026-11-17 10:59:46,692 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/trustzone-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,695 [INFO] indexing: [0/3]    3 commits from platform/trustzone-sm7950
+2026-11-17 10:59:46,716 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/util-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,718 [INFO] indexing: [0/2]    2 commits from platform/util-sm7950
+2026-11-17 10:59:46,756 [INFO] indexing: [0/17]   17 commits from platform/vendor/semc/build/system-snapshot
+2026-11-17 10:59:46,774 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/wlanm-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,776 [INFO] indexing: [0/3]    3 commits from platform/wlanm-sm7950
+2026-11-17 10:59:46,797 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/wlano-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:59:46,799 [INFO] indexing: [0/3]    3 commits from platform/wlano-sm7950
+2026-11-17 10:59:46,808 [INFO] indexing: Failed components: 
+2026-11-17 10:59:47,211 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261110-1406: composition git platform/vendor/semc/build/composition-config is not in manifest
+2026-11-17 10:59:47,213 [INFO] index_boot_packages: A17-CITRINE-BPF-261110-1406: All boot packages up-to-date
+2026-11-17 10:59:47,434 [INFO] models: platform/systemmanifest A17-CITRINE-BPF-261110-1406: all: None, commits:   18, sub: None, app: None
+2026-11-17 10:59:47,670 [INFO] index_label_commits: platform/systemmanifest A17-CITRINE-BPF-261111-0631: All commits indexed already
+2026-11-17 10:59:47,877 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261111-0631: decoupled git platform/vendor/semc/build/android-packages is not in manifest
+2026-11-17 10:59:47,886 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261111-0631: decoupled git platform/vendor/semc/build/composition-config-packages is not in manifest
+2026-11-17 10:59:48,169 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261111-0631: decoupled git platform/vendor/semc/build/android-mssi-packages is not in manifest
+2026-11-17 10:59:48,171 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261111-0631: decoupled git platform/vendor/semc/build/android-vendor-packages is not in manifest
+2026-11-17 10:59:48,173 [INFO] index_sublabels: platform/systemmanifest A17-CITRINE-BPF-261111-0631 A17-CITRINE-SM7950-LA1.0-BPF-261110-0658: Sublabel up-to-date
+2026-11-17 10:59:48,176 [INFO] index_sublabels: platform/systemmanifest A17-CITRINE-BPF-261111-0631 A17-QSSI-BPF-261008-2001: Sublabel up-to-date
+2026-11-17 10:59:48,397 [INFO] models: platform/amssmanifest A17-CITRINE-SM7950-LA1.0-BPF-261110-0658: all: None, commits: None, sub:    0, app: None
+2026-11-17 10:59:48,619 [INFO] models: platform/qssimanifest A17-QSSI-BPF-261008-2001: all: None, commits: None, sub:    0, app: None
+2026-11-17 10:59:48,624 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261111-0631: Adding sublabel commits
+2026-11-17 10:59:49,016 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261111-0631: composition git platform/vendor/semc/build/composition-config is not in manifest
+2026-11-17 10:59:49,018 [INFO] index_boot_packages: A17-CITRINE-BPF-261111-0631: All boot packages up-to-date
+2026-11-17 10:59:49,244 [INFO] models: platform/systemmanifest A17-CITRINE-BPF-261111-0631: all: None, commits:    2, sub: None, app: None
+2026-11-17 10:59:49,478 [INFO] index_label_commits: platform/systemmanifest A17-CITRINE-BPF-261112-0625: All commits indexed already
+2026-11-17 10:59:49,687 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: decoupled git platform/vendor/semc/build/android-packages is not in manifest
+2026-11-17 10:59:49,696 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: decoupled git platform/vendor/semc/build/composition-config-packages is not in manifest
+2026-11-17 10:59:49,979 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: decoupled git platform/vendor/semc/build/android-mssi-packages is not in manifest
+2026-11-17 10:59:49,982 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: decoupled git platform/vendor/semc/build/android-vendor-packages is not in manifest
+2026-11-17 10:59:49,984 [INFO] index_sublabels: platform/systemmanifest A17-CITRINE-BPF-261112-0625 A17-CITRINE-SM7950-LA1.0-BPF-261110-0658: Sublabel up-to-date
+2026-11-17 10:59:49,987 [INFO] index_sublabels: platform/systemmanifest A17-CITRINE-BPF-261112-0625 A17-QSSI-BPF-261008-2001: Sublabel up-to-date
+2026-11-17 10:59:50,210 [INFO] models: platform/amssmanifest A17-CITRINE-SM7950-LA1.0-BPF-261110-0658: all: None, commits: None, sub:    0, app: None
+2026-11-17 10:59:50,434 [INFO] models: platform/qssimanifest A17-QSSI-BPF-261008-2001: all: None, commits: None, sub:    0, app: None
+2026-11-17 10:59:50,438 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: Adding sublabel commits
+2026-11-17 10:59:50,825 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: composition git platform/vendor/semc/build/composition-config is not in manifest
+2026-11-17 10:59:50,827 [INFO] index_boot_packages: A17-CITRINE-BPF-261112-0625: All boot packages up-to-date
+2026-11-17 10:59:51,064 [INFO] models: platform/systemmanifest A17-CITRINE-BPF-261112-0625: all: None, commits:    2, sub: None, app: None
++ read line
++ echo '---- failed_commands: '
+---- failed_commands: 
++ cat failed_commands
+++ wc -l
++ exit 0
+Finished: SUCCESS
+    
+    
+    ]
+
+Then I tried to index the sublabels only:
+https://ci-tools.ptc.sony.co.jp/job/cmweb/job/run_commands/222/console
+
+[
+    
+    command: index_sublabels A17-CITRINE-BPF-261110-1406 platform/systemmanifest --components
+    
+    CMWEB_MANIFEST: default.xml
+    
+    Log:
+        
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /home/hudsonslave/workspace/****/run_commands/.virtualenv/bin/python -m pip install --upgrade pip
++ . ../.virtualenv/bin/activate
+++ '[' ../.virtualenv/bin/activate = /tmp/jenkins17727332964022392745.sh ']'
+++ deactivate nondestructive
+++ unset -f pydoc
+++ '[' -z '' ']'
+++ '[' -z '' ']'
+++ '[' -z '' ']'
+++ '[' -z '' ']'
+++ hash -r
+++ '[' -z '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ '[' '!' -d /home/hudsonslave/workspace/****/run_commands/.virtualenv ']'
+++ VIRTUAL_ENV=/home/hudsonslave/workspace/****/run_commands/.virtualenv
+++ '[' linux-gnu = cygwin ']'
+++ '[' linux-gnu = msys ']'
+++ export VIRTUAL_ENV
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/home/hudsonslave/workspace/****/run_commands/.virtualenv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ '[' x '!=' x ']'
++++ basename /home/hudsonslave/workspace/****/run_commands/.virtualenv
+++ VIRTUAL_ENV_PROMPT=.virtualenv
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -z '' ']'
+++ '[' '' '!=' '' ']'
+++ '[' '' '!=' '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(.virtualenv) '
+++ export PS1
+++ alias pydoc
+++ true
+++ hash -r
++ rm -f failed_commands
++ touch failed_commands
++ echo index_sublabels A17-CITRINE-BPF-261110-1406 platform/systemmanifest --components
++ tr ';' '\n'
++ read line
++ echo '---- Executing index_sublabels A17-CITRINE-BPF-261110-1406 platform/systemmanifest --components'
+---- Executing index_sublabels A17-CITRINE-BPF-261110-1406 platform/systemmanifest --components
++ ./manage.py index_sublabels A17-CITRINE-BPF-261110-1406 platform/systemmanifest --components -v3 --traceback
+/home/hudsonslave/workspace/****/run_commands/.virtualenv/lib/python3.10/site-packages/coreapi/utils.py:5: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+2026-11-17 11:25:18,151 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261110-1406: decoupled git platform/vendor/semc/build/android-packages is not in manifest
+2026-11-17 11:25:18,161 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261110-1406: decoupled git platform/vendor/semc/build/composition-config-packages is not in manifest
+2026-11-17 11:25:18,454 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261110-1406: decoupled git platform/vendor/semc/build/android-mssi-packages is not in manifest
+2026-11-17 11:25:18,456 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261110-1406: decoupled git platform/vendor/semc/build/android-vendor-packages is not in manifest
+2026-11-17 11:25:18,460 [INFO] index_sublabels: platform/systemmanifest A17-CITRINE-BPF-261110-1406 A17-CITRINE-SM7950-LA1.0-BPF-261110-0658: Sublabel up-to-date
+2026-11-17 11:25:18,463 [INFO] index_sublabels: platform/systemmanifest A17-CITRINE-BPF-261110-1406 A17-QSSI-BPF-261008-2001: Sublabel up-to-date
+2026-11-17 11:25:18,687 [INFO] models: platform/amssmanifest A17-CITRINE-SM7950-LA1.0-BPF-261110-0658: all: None, commits: None, sub:    0, app: None
+2026-11-17 11:25:18,909 [INFO] models: platform/qssimanifest A17-QSSI-BPF-261008-2001: all: None, commits: None, sub:    0, app: None
+2026-11-17 11:25:18,914 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261110-1406: Adding sublabel commits
+2026-11-17 11:25:18,942 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/acpolicy-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:18,945 [INFO] indexing: [0/3]    3 commits from platform/acpolicy-sm7950
+2026-11-17 11:25:18,962 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/aop-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:18,964 [INFO] indexing: [0/2]    2 commits from platform/aop-sm7950
+2026-11-17 11:25:18,979 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/bootuefi-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:18,981 [INFO] indexing: [0/3]    3 commits from platform/bootuefi-sm7950
+2026-11-17 11:25:18,998 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/boot-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,000 [INFO] indexing: [0/3]    3 commits from platform/boot-sm7950
+2026-11-17 11:25:19,016 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/btfwm-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,018 [INFO] indexing: [0/2]    2 commits from platform/btfwm-sm7950
+2026-11-17 11:25:19,032 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/btfwo-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,034 [INFO] indexing: [0/2]    2 commits from platform/btfwo-sm7950
+2026-11-17 11:25:19,053 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/cdsp-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,055 [INFO] indexing: [0/3]    3 commits from platform/cdsp-sm7950
+2026-11-17 11:25:19,098 [INFO] indexing: [0/31]   31 commits from platform/amss-config
+2026-11-17 11:25:19,102 [WARNING] indexing: Discarded commit exists: <WalkEntry commit=b'60dba0b46fce891515b51022bf8d38ff24b80155', changes=[TreeChange(type='modify', old=TreeEntry(path=b'main.mk', mode=33188, sha=b'a544b0b2e1572f2e71746b52ba4ca0ddeff92d01'), new=TreeEntry(path=b'main.mk', mode=33188, sha=b'2ab9cb17862d2ba5b954e781820abda90dffa3f6')), TreeChange(type='modify', old=TreeEntry(path=b'subsys/aop_proc.mk', mode=33188, sha=b'3dce9a0b2a324a85a0d1be98b5bcb0a3b8953a2d'), new=TreeEntry(path=b'subsys/aop_proc.mk', mode=33188, sha=b'79e86a901a111524c3ec4661221001aef72cbcd8')), TreeChange(type='modify', old=TreeEntry(path=b'subsys/trustzone_images.mk', mode=33188, sha=b'628f15458c87c38f8c3af27408fda77dfc7db153'), new=TreeEntry(path=b'subsys/trustzone_images.mk', mode=33188, sha=b'bf7073b4158e7ce9832badafce17d734a79bbc19'))]>
+2026-11-17 11:25:19,112 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/cpucp-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,114 [INFO] indexing: [0/3]    3 commits from platform/cpucp-sm7950
+2026-11-17 11:25:19,128 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/hyp-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,130 [INFO] indexing: [0/3]    3 commits from platform/hyp-sm7950
+2026-11-17 11:25:19,145 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/adsp-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,148 [INFO] indexing: [0/3]    3 commits from platform/adsp-sm7950
+2026-11-17 11:25:19,164 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/metabuild-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,167 [INFO] indexing: [0/3]    3 commits from platform/metabuild-sm7950
+2026-11-17 11:25:19,182 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/mpss-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,187 [INFO] indexing: [0/6]    6 commits from platform/mpss-sm7950
+2026-11-17 11:25:19,218 [INFO] indexing: [0/8]    8 commits from platform/amssmanifest
+2026-11-17 11:25:19,220 [WARNING] indexing: Discarded commit exists: <WalkEntry commit=b'a800eb351689efd093bb6e034cc1761435d7b8f1', changes=[TreeChange(type='modify', old=TreeEntry(path=b'default.xml', mode=33188, sha=b'9423d1e1741154187c36d9376338aa6ba9bcc776'), new=TreeEntry(path=b'default.xml', mode=33188, sha=b'1e3bd039f3d2f7c76524ca4dcf20aa3941b6fa21')), TreeChange(type='modify', old=TreeEntry(path=b'upstreams/hq/static-manifest.xml', mode=33188, sha=b'68dd0a0762d3eae879476fca7df5f443c7f89dcf'), new=TreeEntry(path=b'upstreams/hq/static-manifest.xml', mode=33188, sha=b'bfdae475593fcbf4e5860af322ae86100761a3cf')), TreeChange(type='modify', old=TreeEntry(path=b'upstreams/hq/version', mode=33188, sha=b'20776fd1961de14edb390dd540f8e3e072aee69d'), new=TreeEntry(path=b'upstreams/hq/version', mode=33188, sha=b'6544f2baf78608e178104b004266fe94f3188933'))]>
+2026-11-17 11:25:19,234 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/soccp-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,236 [INFO] indexing: [0/3]    3 commits from platform/soccp-sm7950
+2026-11-17 11:25:19,253 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/tfa-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,256 [INFO] indexing: [0/3]    3 commits from platform/tfa-sm7950
+2026-11-17 11:25:19,269 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/tme-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,272 [INFO] indexing: [0/3]    3 commits from platform/tme-sm7950
+2026-11-17 11:25:19,296 [INFO] indexing: [0/2]    2 commits from tools/hexagon-21
+2026-11-17 11:25:19,318 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/tzapps-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,321 [INFO] indexing: [0/3]    3 commits from platform/tzapps-sm7950
+2026-11-17 11:25:19,336 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/trustzone-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,339 [INFO] indexing: [0/3]    3 commits from platform/trustzone-sm7950
+2026-11-17 11:25:19,353 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/util-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,355 [INFO] indexing: [0/2]    2 commits from platform/util-sm7950
+2026-11-17 11:25:19,389 [INFO] indexing: [0/17]   17 commits from platform/vendor/semc/build/system-snapshot
+2026-11-17 11:25:19,402 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/wlanm-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,405 [INFO] indexing: [0/3]    3 commits from platform/wlanm-sm7950
+2026-11-17 11:25:19,418 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/wlano-sm7950.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 11:25:19,421 [INFO] indexing: [0/3]    3 commits from platform/wlano-sm7950
+2026-11-17 11:25:19,428 [INFO] indexing: Failed components: 
++ read line
++ echo '---- failed_commands: '
+---- failed_commands: 
++ cat failed_commands
+++ wc -l
++ exit 0
+Finished: SUCCESS
+    
+    ]
+
+
+From the logs I could find that it is NOT able to detect the target sublabel.
+The QSSI and AMSS sublabels are getting indexed.
+Then I tried to index only the targetmanifest branch and the indexing was successful:
+https://ci-tools.ptc.sony.co.jp/job/cmweb/job/run_commands/220/console
+
+
+[
+    COMMANDS: index_jenkins_job https://ci-cm.ptc.sony.co.jp/job/offbuild_a17-citrine-bpf --branch a17-citrine-bpf --manifest platform/targetmanifest --days 50.0
+    Logs:
+        
+        + echo index_jenkins_job https://ci-cm.ptc.sony.co.jp/job/offbuild_a17-citrine-bpf --branch a17-citrine-bpf --manifest platform/targetmanifest --days 50.0
++ tr ';' '\n'
++ read line
++ echo '---- Executing index_jenkins_job https://ci-cm.ptc.sony.co.jp/job/offbuild_a17-citrine-bpf --branch a17-citrine-bpf --manifest platform/targetmanifest --days 50.0'
+---- Executing index_jenkins_job https://ci-cm.ptc.sony.co.jp/job/offbuild_a17-citrine-bpf --branch a17-citrine-bpf --manifest platform/targetmanifest --days 50.0
++ ./manage.py index_jenkins_job https://ci-cm.ptc.sony.co.jp/job/offbuild_a17-citrine-bpf --branch a17-citrine-bpf --manifest platform/targetmanifest --days 50.0 -v3 --traceback
+/home/hudsonslave/workspace/****/run_commands/.virtualenv/lib/python3.10/site-packages/coreapi/utils.py:5: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+2026-11-17 10:51:10,266 [INFO] index_jenkins_job: Found A17-CITRINE-BPF-261112-0221
+2026-11-17 10:51:11,344 [WARNING] c2d: Could not get build-metadata: Package not found
+2026-11-17 10:51:11,347 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: 1479 projects
+2026-11-17 10:51:27,841 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/coretech-tools>, 'path': 'vendor/qcom/opensource/coretech-tools', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '644'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:27,889 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/data-ipa-cfg-mgr>, 'path': 'vendor/qcom/opensource/data-ipa-cfg-mgr', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '163'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+.........................
+
+..........................
+2026-11-17 10:51:31,447 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/proprietary/qcc-tr-ui-src-ship>, 'path': 'vendor/qcom/proprietary/qcc-tr-ui-src-ship', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '286'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:31,458 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/sun>, 'path': 'device/qcom/sun', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:31,468 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/taro>, 'path': 'device/qcom/taro', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:31,654 [INFO] git: Updating platform/vendor/semc/products/citrine
+2026-11-17 10:51:31,869 [INFO] git: platform/vendor/semc/products/citrine updated -0.8410000801086426 seconds ago, skipping...
+2026-11-17 10:51:32,257 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: toolchain/prebuilts/ndk/r27>, 'path': 'kernel_platform/prebuilts/ndk-r27', 'revision': 'refs/tags/AU_LINUX_KERNEL.PLATFORM.6.0.R1.00.00.00.194.079', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:33,278 [INFO] index_jenkins_job: Found A17-CITRINE-BPF-261111-0226
+2026-11-17 10:51:34,420 [WARNING] c2d: Could not get build-metadata: Package not found
+2026-11-17 10:51:34,422 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: 1478 projects
+2026-11-17 10:51:53,259 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-opensource/coretech-tools>, 'path': 'vendor/qcom/opensource/coretech-tools', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '644'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+
+2026-11-17 10:51:54,344 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/display-intf>, 'path': 'vendor/qcom/proprietary/display-intf', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:54,360 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/dspservices_ship>, 'path': 'vendor/qcom/proprietary/dspservices_ship', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '165-289'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:54,373 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/dumpstate>, 'path': 'vendor/qcom/proprietary/dumpstate', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '380'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+
+2026-11-17 10:51:55,279 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/ship/embms>, 'path': 'vendor/qcom/proprietary/embms', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:55,308 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/ship/fabriq>, 'path': 'vendor/qcom/proprietary/fabriq', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '507'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:55,321 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/ship/ftm>, 'path': 'vendor/qcom/proprietary/ftm', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:55,367 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/ship/gps-release>, 'path': 'vendor/qcom/proprietary/gps-release', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '113'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:55,429 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/ship/ims-ship>, 'path': 'vendor/qcom/proprietary/ims-ship', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '143'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:55,458 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/ship/memory>, 'path': 'vendor/qcom/proprietary/memory-ship', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:55,556 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/ship/poweroffalarm>, 'path': 'vendor/qcom/proprietary/qrdplus/PowerOffAlarm', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '128'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:55,600 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/ship/qdssagent>, 'path': 'vendor/qcom/proprietary/qdssagent', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '242'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:55,615 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/ship/qmi>, 'path': 'vendor/qcom/proprietary/qmi', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '140'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:55,629 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/ship/qmi-framework>, 'path': 'vendor/qcom/proprietary/qmi-framework', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:55,658 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/ship/qmi-services>, 'path': 'vendor/qcom/proprietary/qcril-qmi-services', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:55,671 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/ship/qmi-services-headers>, 'path': 'vendor/qcom/proprietary/qcril-qmi-services-headers', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:55,684 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/ship/qms>, 'path': 'vendor/qcom/proprietary/qms-ship', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '568'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:55,754 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/ship/time-services>, 'path': 'vendor/qcom/proprietary/time-services', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:55,786 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/ship/vpp>, 'path': 'vendor/qcom/proprietary/vpp', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '98-421-99'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:56,051 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom-proprietary/telephony-apps>, 'path': 'vendor/qcom/proprietary/telephony-apps', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+
+2026-11-17 10:51:56,704 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom/opensource/tinyalsa>, 'path': 'vendor/qcom/opensource/tinyalsa', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:56,716 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom/opensource/tinycompress>, 'path': 'vendor/qcom/opensource/tinycompress', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:56,728 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom/opensource/video-qapi>, 'path': 'vendor/qcom/opensource/video-qapi', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:56,759 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom/proprietary/qcc-tr-ui-src-ship>, 'path': 'vendor/qcom/proprietary/qcc-tr-ui-src-ship', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '286'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:56,772 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom/sun>, 'path': 'device/qcom/sun', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:56,784 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: platform/vendor/qcom/taro>, 'path': 'device/qcom/taro', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:56,926 [INFO] git: platform/vendor/semc/products/citrine updated 24.158999919891357 seconds ago, skipping...
+2026-11-17 10:51:56,927 [INFO] git: platform/vendor/semc/products/citrine updated 24.158999919891357 seconds ago, skipping...
+2026-11-17 10:51:56,940 [INFO] git: platform/vendor/semc/products/citrine updated 24.158999919891357 seconds ago, skipping...
+2026-11-17 10:51:56,941 [INFO] git: platform/vendor/semc/products/citrine updated 24.158999919891357 seconds ago, skipping...
+2026-11-17 10:51:56,945 [INFO] git: platform/vendor/semc/products/citrine updated 24.158999919891357 seconds ago, skipping...
+2026-11-17 10:51:56,946 [INFO] git: platform/vendor/semc/products/citrine updated 24.158999919891357 seconds ago, skipping...
+2026-11-17 10:51:57,487 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: {'project': <Project: toolchain/prebuilts/ndk/r27>, 'path': 'kernel_platform/prebuilts/ndk-r27', 'revision': 'refs/tags/AU_LINUX_KERNEL.PLATFORM.6.0.R1.00.00.00.194.079', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:51:58,491 [INFO] index_jenkins_job: Found A17-CITRINE-BPF-261110-0721
+2026-11-17 10:51:58,996 [WARNING] c2d: Could not get build-metadata: Package not found
+2026-11-17 10:51:58,998 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: 1478 projects
+2026-11-17 10:52:17,974 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom-opensource/coretech-tools>, 'path': 'vendor/qcom/opensource/coretech-tools', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '644'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:18,033 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom-opensource/data-ipa-cfg-mgr>, 'path': 'vendor/qcom/opensource/data-ipa-cfg-mgr', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '163'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:18,048 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom-opensource/data-kernel>, 'path': 'vendor/qcom/opensource/data-kernel', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '170-572'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:18,062 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom-opensource/dataservices>, 'path': 'vendor/qcom/opensource/dataservices', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '311'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:18,156 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom-opensource/dpm>, 'path': 'vendor/qcom/opensource/dpm', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:18,196 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom-opensource/ecosw>, 'path': 'vendor/qcom/opensource/ecosw', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:18,284 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom-opensource/lights>, 'path': 'vendor/qcom/opensource/lights', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '397'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:18,312 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom-opensource/meta-audio-utils>, 'path': 'layers/meta-qti-audio/recipes-audio-utils', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:18,324 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom-opensource/meta-audioreach>, 'path': 'layers/meta-qti-audio/recipes-audioreach', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:18,349 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom-opensource/mmc-utils>, 'path': 'vendor/qcom/opensource/mmc-utils', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:18,390 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom-opensource/qbg_monitor>, 'path': 'vendor/qcom/opensource/qbg_monitor', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:18,418 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom-opensource/sensing-hub>, 'path': 'vendor/qcom/opensource/sensing-hub', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '623-605-469'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:18,430 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom-opensource/shortcut-fe>, 'path': 'shortcut-fe', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:18,470 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom-opensource/time-services>, 'path': 'vendor/qcom/opensource/time-services', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+
+2026-11-17 10:52:21,044 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom/canoe>, 'path': 'device/qcom/canoe', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:21,056 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom/kalama>, 'path': 'device/qcom/kalama', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:21,068 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom/opensource/Qcbor>, 'path': 'vendor/qcom/opensource/Qcbor', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:21,136 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom/opensource/audio-vibrator>, 'path': 'vendor/qcom/opensource/audio-vibrator', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:21,149 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom/opensource/bt-external>, 'path': 'vendor/qcom/opensource/bt-external', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '615'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:21,242 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom/opensource/datarmnet-ext>, 'path': 'vendor/qcom/opensource/datarmnet-ext', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '306-305'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:21,310 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom/opensource/mink>, 'path': 'vendor/qcom/opensource/mink', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:21,378 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom/opensource/tinyalsa>, 'path': 'vendor/qcom/opensource/tinyalsa', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:21,390 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom/opensource/tinycompress>, 'path': 'vendor/qcom/opensource/tinycompress', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:21,402 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom/opensource/video-qapi>, 'path': 'vendor/qcom/opensource/video-qapi', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:21,431 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom/proprietary/qcc-tr-ui-src-ship>, 'path': 'vendor/qcom/proprietary/qcc-tr-ui-src-ship', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '286'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:21,443 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom/sun>, 'path': 'device/qcom/sun', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:21,456 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: platform/vendor/qcom/taro>, 'path': 'device/qcom/taro', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:21,778 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: {'project': <Project: toolchain/prebuilts/ndk/r27>, 'path': 'kernel_platform/prebuilts/ndk-r27', 'revision': 'refs/tags/AU_LINUX_KERNEL.PLATFORM.6.0.R1.00.00.00.194.079', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-17 10:52:22,727 [INFO] models: platform/targetmanifest a17-citrine-bpf: reassigning previous from None to platform/targetmanifest A17-CITRINE-BPF-261112-0221
+2026-11-17 10:52:23,449 [INFO] index_label_commits: platform/targetmanifest A17-CITRINE-BPF-261110-0721: No previous label
+2026-11-17 10:52:23,459 [INFO] index_sublabels: platform/targetmanifest A17-CITRINE-BPF-261110-0721: All sublabels look good - nothing to do.
+2026-11-17 10:52:23,472 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: decoupled git platform/vendor/semc/build/decoupled-apps is not in manifest
+2026-11-17 10:52:23,493 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: decoupled git platform/vendor/semc/build/installable-apps is not in manifest
+2026-11-17 10:52:23,493 [WARNING] index_decoupled: platform/targetmanifest A17-CITRINE-BPF-261110-0721: no decoupled packages found
+2026-11-17 10:52:23,743 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261110-0721: decoupled git platform/vendor/semc/build/boot-packages is not in manifest
+2026-11-17 10:52:23,745 [WARNING] index_boot_packages: platform/targetmanifest A17-CITRINE-BPF-261110-0721: no boot packages found
+2026-11-17 10:52:23,985 [INFO] models: platform/targetmanifest A17-CITRINE-BPF-261110-0721: all: None, commits: None, sub:    0, app: None
+2026-11-17 10:52:23,992 [INFO] models: platform/targetmanifest A17-CITRINE-BPF-261111-0226: reassigning previous from None to platform/targetmanifest A17-CITRINE-BPF-261110-0721
+2026-11-17 10:52:24,230 [INFO] index_label_commits: Comparing A17-CITRINE-BPF-261111-0226 with A17-CITRINE-BPF-261110-0721
+2026-11-17 10:52:30,443 [INFO] indexing: [0/1]    1 commits from platform/targetmanifest
+2026-11-17 10:52:32,736 [INFO] index_label_commits: Failed components: 
+2026-11-17 10:52:32,958 [INFO] index_sublabels: platform/targetmanifest A17-CITRINE-BPF-261111-0226: All sublabels look good - nothing to do.
+2026-11-17 10:52:32,967 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: decoupled git platform/vendor/semc/build/decoupled-apps is not in manifest
+2026-11-17 10:52:32,987 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: decoupled git platform/vendor/semc/build/installable-apps is not in manifest
+2026-11-17 10:52:32,988 [WARNING] index_decoupled: platform/targetmanifest A17-CITRINE-BPF-261111-0226: no decoupled packages found
+2026-11-17 10:52:33,237 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261111-0226: decoupled git platform/vendor/semc/build/boot-packages is not in manifest
+2026-11-17 10:52:33,239 [WARNING] index_boot_packages: platform/targetmanifest A17-CITRINE-BPF-261111-0226: no boot packages found
+2026-11-17 10:52:34,008 [INFO] models: platform/targetmanifest A17-CITRINE-BPF-261111-0226: all:    1, commits:    1, sub:    0, app:    0
+2026-11-17 10:52:34,099 [WARNING] restapi: Requesting Gerrit: https://review.ptc.sony.co.jp/ GET projects/platform%2Fvendor%2Fqcom-proprietary%2Fprebuilt-hy11-art/commits/08d3fd5a37c16a67cc7b4a1585c28ca048ccb19a/files/AU_INFO.txt/content {}
+2026-11-17 10:52:34,313 [INFO] __init__: AU_INFO.txt says: AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128
+2026-11-17 10:52:34,590 [INFO] trace: Task explorer.tasks.process_label_completion[4214179d-5cd6-4620-9976-576cb63d361d] succeeded in 0.5675897949986393s: {'id': 582028, 'url': '/builds/platform/targetmanifest/A17-CITRINE-BPF-261111-0226'}
+2026-11-17 10:52:34,594 [INFO] models: platform/targetmanifest A17-CITRINE-BPF-261112-0221: reassigning previous from None to platform/targetmanifest A17-CITRINE-BPF-261111-0226
+2026-11-17 10:52:34,827 [INFO] index_label_commits: Comparing A17-CITRINE-BPF-261112-0221 with A17-CITRINE-BPF-261111-0226
+2026-11-17 10:52:36,889 [INFO] git: Updating platform/vendor/semc/products/citrine
+2026-11-17 10:52:37,098 [INFO] git: platform/vendor/semc/products/citrine updated -0.03600001335144043 seconds ago, skipping...
+2026-11-17 10:52:37,209 [INFO] git: platform/vendor/semc/products/citrine updated -0.03600001335144043 seconds ago, skipping...
+2026-11-17 10:52:37,210 [INFO] git: platform/vendor/semc/products/citrine updated -0.03600001335144043 seconds ago, skipping...
+2026-11-17 10:52:37,213 [INFO] git: platform/vendor/semc/products/citrine updated -0.03600001335144043 seconds ago, skipping...
+2026-11-17 10:52:37,214 [INFO] git: platform/vendor/semc/products/citrine updated -0.03600001335144043 seconds ago, skipping...
+2026-11-17 10:52:37,217 [INFO] git: platform/vendor/semc/products/citrine updated -0.03600001335144043 seconds ago, skipping...
+2026-11-17 10:52:37,218 [INFO] git: platform/vendor/semc/products/citrine updated -0.03600001335144043 seconds ago, skipping...
+2026-11-17 10:52:37,409 [INFO] git: platform/vendor/semc/products/citrine updated -0.03600001335144043 seconds ago, skipping...
+2026-11-17 10:52:37,411 [INFO] git: platform/vendor/semc/products/citrine updated -0.03600001335144043 seconds ago, skipping...
+2026-11-17 10:52:37,483 [INFO] indexing: [0/4]    4 commits from platform/vendor/semc/products/citrine
+2026-11-17 10:52:37,524 [INFO] indexing: [0/1]    1 commits from platform/vendor/semc/sepolicy_vndr
+2026-11-17 10:52:41,755 [INFO] indexing: [0/2]    2 commits from platform/targetmanifest
+2026-11-17 10:52:44,043 [INFO] indexing: [0/1]    1 commits from platform/vendor/semc/build/system-snapshot
+2026-11-17 10:52:44,068 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/vendor/semc/aidlmiscta.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-17 10:52:44,093 [INFO] indexing: [0/5]    5 commits from platform/vendor/semc/aidlmiscta
+2026-11-17 10:52:44,143 [INFO] index_label_commits: Failed components: 
+2026-11-17 10:52:44,365 [INFO] index_sublabels: platform/targetmanifest A17-CITRINE-BPF-261112-0221: All sublabels look good - nothing to do.
+2026-11-17 10:52:44,374 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: decoupled git platform/vendor/semc/build/decoupled-apps is not in manifest
+2026-11-17 10:52:44,395 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: decoupled git platform/vendor/semc/build/installable-apps is not in manifest
+2026-11-17 10:52:44,395 [WARNING] index_decoupled: platform/targetmanifest A17-CITRINE-BPF-261112-0221: no decoupled packages found
+2026-11-17 10:52:44,701 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: decoupled git platform/vendor/semc/build/boot-packages is not in manifest
+2026-11-17 10:52:44,703 [WARNING] index_boot_packages: platform/targetmanifest A17-CITRINE-BPF-261112-0221: no boot packages found
+2026-11-17 10:52:45,556 [INFO] models: platform/targetmanifest A17-CITRINE-BPF-261112-0221: all:   13, commits:   13, sub:    0, app:    0
+2026-11-17 10:52:45,636 [WARNING] restapi: Requesting Gerrit: https://review.ptc.sony.co.jp/ GET projects/platform%2Fvendor%2Fqcom-proprietary%2Fprebuilt-hy11-art/commits/08d3fd5a37c16a67cc7b4a1585c28ca048ccb19a/files/AU_INFO.txt/content {}
+2026-11-17 10:52:45,818 [INFO] __init__: AU_INFO.txt says: AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128
+2026-11-17 10:52:46,015 [INFO] trace: Task explorer.tasks.process_label_completion[72111b3d-0fd3-467c-aeac-5f52541d62fb] succeeded in 0.455062070999702s: {'id': 582027, 'url': '/builds/platform/targetmanifest/A17-CITRINE-BPF-261112-0221'}
++ read line
++ echo '---- failed_commands: '
+---- failed_commands: 
++ cat failed_commands
+++ wc -l
++ exit 0
+Finished: SUCCESS
+    
+    ]
+
+
+
+
+
+You can see the recent builds have indexed completely:
+https://cmweb.ptc.sony.co.jp/builds/branch/a17-citrine-bpf/manifest/platform/targetmanifest
+But the system SW labels still shows as incomplete as it can't link to the target manifest sublabel:
+https://cmweb.ptc.sony.co.jp/builds/branch/a17-citrine-bpf/manifest/platform/systemmanifest
+
+
+In summary, it is not an indexing issue as I could index the target manifest labels.
+The issue here is the targetmanifest branch is not getting detected. Then, do you suspect if anything has changed in this citrine platform?
+
+Update:
+
+I found the root cause behind it.
+“Citrine“ was NOT added in the “Platforms“ app in admin. Due to this when it was trying to find the active platform names there was no match for “citrine“ and hence it was skipping.
+I added it now:
+
+
+And I then, I have triggered indexing and I can see targetmanifest label also getting detected:
+https://ci-tools.ptc.sony.co.jp/job/cmweb/job/run_commands/223/console
+
+
+[
+
+COMMAND: index_jenkins_job https://ci-cm.ptc.sony.co.jp/job/offbuild_a17-citrine-bpf_system --branch a17-citrine-bpf --manifest platform/systemmanifest --days 50.0
+
+Parial logs:
+    2026-11-18 06:12:53,814 [INFO] indexing: No about html file(s) found.
+2026-11-18 06:12:53,814 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: 8 projects
+2026-11-18 06:12:53,816 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: All projects indexed already
+2026-11-18 06:12:54,233 [INFO] index_jenkins_job: Found A17-CITRINE-BPF-261111-0631
+2026-11-18 06:12:55,651 [INFO] indexing: No about html file(s) found.
+2026-11-18 06:12:55,652 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261111-0631: 8 projects
+2026-11-18 06:12:55,654 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261111-0631: All projects indexed already
+2026-11-18 06:12:56,040 [INFO] index_jenkins_job: Found A17-CITRINE-BPF-261110-1406
+2026-11-18 06:12:57,262 [INFO] indexing: No about html file(s) found.
+
+2026-11-18 06:14:13,056 [INFO] index_label_commits: platform/targetmanifest A17-CITRINE-BPF-261111-0226: All commits indexed already
+2026-11-18 06:14:13,319 [INFO] models: platform/targetmanifest A17-CITRINE-BPF-261111-0226: all:    1, commits:    1, sub:    0, app:    0
+2026-11-18 06:14:13,403 [WARNING] restapi: Requesting Gerrit: https://review.ptc.sony.co.jp/ GET projects/platform%2Fvendor%2Fqcom-proprietary%2Fprebuilt-hy11-art/commits/08d3fd5a37c16a67cc7b4a1585c28ca048ccb19a/files/AU_INFO.txt/content {}
+2026-11-18 06:14:13,584 [INFO] __init__: AU_INFO.txt says: AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128
+2026-11-18 06:14:13,764 [INFO] trace: Task explorer.tasks.process_label_completion[f8037d53-0a0d-446c-a3ef-f1df9ff89e58] succeeded in 0.44110959200770594s: {'id': 582028, 'url': '/builds/platform/targetmanifest/A17-CITRINE-BPF-261111-0226'}
+2026-11-18 06:14:14,037 [INFO] models: platform/amssmanifest A17-CITRINE-SM7950-LA1.0-BPF-261110-0658: all: None, commits: None, sub:    0, app: None
+2026-11-18 06:14:14,297 [INFO] models: platform/qssimanifest A17-QSSI-BPF-261008-2001: all: None, commits: None, sub:    0, app: None
+2026-11-18 06:14:14,302 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261111-0631: Adding sublabel commits
+2026-11-18 06:14:14,563 [INFO] indexing: [0/4]    4 commits from platform/vendor/semc/products/citrine
+2026-11-18 06:14:14,604 [INFO] indexing: [0/1]    1 commits from platform/vendor/semc/sepolicy_vndr
+2026-11-18 06:14:17,685 [INFO] indexing: [0/1]    1 commits from platform/targetmanifest
+2026-11-18 06:14:19,341 [INFO] indexing: [0/1]    1 commits from platform/vendor/semc/build/system-snapshot
+2026-11-18 06:14:19,362 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/vendor/semc/aidlmiscta.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-18 06:14:19,385 [INFO] indexing: [0/5]    5 commits from platform/vendor/semc/aidlmiscta
+2026-11-18 06:14:19,425 [INFO] indexing: Failed components: 
+2026-11-18 06:14:19,834 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261111-0631: composition git platform/vendor/semc/build/composition-config is not in manifest
+2026-11-18 06:14:19,836 [INFO] index_boot_packages: A17-CITRINE-BPF-261111-0631: All boot packages up-to-date
+2026-11-18 06:14:20,649 [INFO] models: platform/systemmanifest A17-CITRINE-BPF-261111-0631: all:   14, commits:    2, sub:   12, app:    0
+2026-11-18 06:14:23,994 [WARNING] restapi: Requesting Gerrit: https://review.ptc.sony.co.jp/ GET projects/platform%2Fvendor%2Fqcom-proprietary%2Fprebuilt-hy11-qssi/commits/f9a7b07f54a616e37005b36f40f1b1d609671702/files/AU_INFO.txt/content {}
+2026-11-18 06:14:24,355 [INFO] __init__: AU_INFO.txt says: AU_LINUX_ANDROID_LA.QSSI.17.0.R1.11.00.00.1421.113
+2026-11-18 06:14:24,687 [INFO] models: vendor release AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128: integrated to [A17-CITRINE-BPF-261111-0631](/builds/platform/systemmanifest/A17-CITRINE-BPF-261111-0631 "/objects/explorer/label/581809") on [a17-citrine-bpf](/branches/platform/systemmanifest/a17-citrine-bpf "/objects/explorer/manifestbranch/183250")
+2026-11-18 06:14:24,689 [INFO] trace: Task dashboards.tasks.notify_dashboards[b0cfef93-1de0-434c-89fb-3fcd14edebee] succeeded in 6.649100396316499e-05s: None
+2026-11-18 06:14:24,726 [INFO] trace: Task explorer.tasks.process_label_completion[16239ec9-3468-469b-a35c-13665d9e1bb5] succeeded in 4.072955562995048s: {'id': 581809, 'url': '/builds/platform/systemmanifest/A17-CITRINE-BPF-261111-0631'}
+2026-11-18 06:14:24,960 [INFO] index_label_commits: platform/systemmanifest A17-CITRINE-BPF-261112-0625: All commits indexed already
+2026-11-18 06:14:25,200 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: decoupled git platform/vendor/semc/build/android-packages is not in manifest
+2026-11-18 06:14:25,209 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: decoupled git platform/vendor/semc/build/composition-config-packages is not in manifest
+2026-11-18 06:14:25,520 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: decoupled git platform/vendor/semc/build/android-mssi-packages is not in manifest
+2026-11-18 06:14:25,522 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: decoupled git platform/vendor/semc/build/android-vendor-packages is not in manifest
+2026-11-18 06:14:25,524 [INFO] index_sublabels: platform/systemmanifest A17-CITRINE-BPF-261112-0625 A17-CITRINE-SM7950-LA1.0-BPF-261110-0658: Sublabel up-to-date
+2026-11-18 06:14:25,531 [INFO] index_sublabels: platform/systemmanifest A17-CITRINE-BPF-261112-0625 A17-QSSI-BPF-261008-2001: Sublabel up-to-date
+2026-11-18 06:14:26,728 [INFO] index_sublabels: platform/targetmanifest A17-CITRINE-BPF-261112-0221 build-metadata-android-target
+2026-11-18 06:14:27,533 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: 1480 projects
+2026-11-18 06:14:42,237 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/coretech-tools>, 'path': 'vendor/qcom/opensource/coretech-tools', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '644'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,280 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/data-ipa-cfg-mgr>, 'path': 'vendor/qcom/opensource/data-ipa-cfg-mgr', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '163'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,292 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/data-kernel>, 'path': 'vendor/qcom/opensource/data-kernel', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '170-572'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,303 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/dataservices>, 'path': 'vendor/qcom/opensource/dataservices', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '311'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,374 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/dpm>, 'path': 'vendor/qcom/opensource/dpm', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,405 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/ecosw>, 'path': 'vendor/qcom/opensource/ecosw', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,472 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/lights>, 'path': 'vendor/qcom/opensource/lights', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '397'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,494 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/meta-audio-utils>, 'path': 'layers/meta-qti-audio/recipes-audio-utils', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,503 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/meta-audioreach>, 'path': 'layers/meta-qti-audio/recipes-audioreach', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,522 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/mmc-utils>, 'path': 'vendor/qcom/opensource/mmc-utils', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,554 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/qbg_monitor>, 'path': 'vendor/qcom/opensource/qbg_monitor', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,576 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/sensing-hub>, 'path': 'vendor/qcom/opensource/sensing-hub', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '623-605-469'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,585 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/shortcut-fe>, 'path': 'shortcut-fe', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,615 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/time-services>, 'path': 'vendor/qcom/opensource/time-services', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,635 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/ts_firmware>, 'path': 'vendor/qcom/opensource/ts_firmware', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,645 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/ufs-tools>, 'path': 'vendor/qcom/opensource/ufs-tools', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '624'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,678 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/wfd-commonsys>, 'path': 'vendor/qcom/opensource/wfd', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,730 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-opensource/wlan/utils/sigma-dut>, 'path': 'vendor/qcom/opensource/wlan/utils/sigma-dut', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,772 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/aon-camera>, 'path': 'vendor/qcom/proprietary/aon-camera', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '406'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:42,995 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/cv/scve>, 'path': 'vendor/qcom/proprietary/cv/scve', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,047 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/display-devicetree>, 'path': 'vendor/qcom/proprietary/display-devicetree', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,056 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/display-intf>, 'path': 'vendor/qcom/proprietary/display-intf', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,070 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/dspservices_ship>, 'path': 'vendor/qcom/proprietary/dspservices_ship', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '165-289'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,080 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/dumpstate>, 'path': 'vendor/qcom/proprietary/dumpstate', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '380'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,139 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/fm>, 'path': 'vendor/qcom/proprietary/fm', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,148 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/fwk-utils>, 'path': 'vendor/qcom/proprietary/fwk-utils', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,159 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/game-core>, 'path': 'vendor/qcom/proprietary/game-core', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '665'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,219 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/limits-hal>, 'path': 'vendor/qcom/proprietary/limits-hal', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,230 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/limits-prop>, 'path': 'vendor/qcom/proprietary/limits-prop', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '514'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,240 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/mdm-helper>, 'path': 'vendor/qcom/proprietary/mdm-helper', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,287 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/mm-osal-vendor>, 'path': 'vendor/qcom/proprietary/mm-osal', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,307 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/mpgen>, 'path': 'vendor/qcom/proprietary/qrsp/mpgen', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,317 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/platform-boost>, 'path': 'vendor/qcom/proprietary/platform-boost', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '407'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,382 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/qesdk-ship>, 'path': 'vendor/qcom/proprietary/qesdk-ship', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,403 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/qiifa-cmd-vendor>, 'path': 'vendor/qcom/proprietary/QIIFA-cmd-vendor', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,424 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/qmi-ext>, 'path': 'vendor/qcom/proprietary/qmi-ext', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,446 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/qrdplus/extensionvendor>, 'path': 'vendor/qcom/proprietary/qrdplus/Extension', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,456 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/qualcomm-profiler>, 'path': 'vendor/qcom/proprietary/qualcomm-profiler', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '640'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,477 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/remotefs>, 'path': 'vendor/qcom/proprietary/remotefs', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,508 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/sectools>, 'path': 'vendor/qcom/proprietary/sectools', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,560 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/android-perf>, 'path': 'vendor/qcom/proprietary/android-perf', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '93'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,694 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/data-api>, 'path': 'vendor/qcom/proprietary/data-api', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,771 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/embms>, 'path': 'vendor/qcom/proprietary/embms', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,793 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/fabriq>, 'path': 'vendor/qcom/proprietary/fabriq', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '507'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,805 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/ftm>, 'path': 'vendor/qcom/proprietary/ftm', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,840 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/gps-release>, 'path': 'vendor/qcom/proprietary/gps-release', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '113'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,888 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/ims-ship>, 'path': 'vendor/qcom/proprietary/ims-ship', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '143'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,911 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/memory>, 'path': 'vendor/qcom/proprietary/memory-ship', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:43,986 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/poweroffalarm>, 'path': 'vendor/qcom/proprietary/qrdplus/PowerOffAlarm', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '128'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,020 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/qdssagent>, 'path': 'vendor/qcom/proprietary/qdssagent', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '242'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,033 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/qmi>, 'path': 'vendor/qcom/proprietary/qmi', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '140'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,043 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/qmi-framework>, 'path': 'vendor/qcom/proprietary/qmi-framework', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,066 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/qmi-services>, 'path': 'vendor/qcom/proprietary/qcril-qmi-services', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,076 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/qmi-services-headers>, 'path': 'vendor/qcom/proprietary/qcril-qmi-services-headers', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,087 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/qms>, 'path': 'vendor/qcom/proprietary/qms-ship', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '568'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,144 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/time-services>, 'path': 'vendor/qcom/proprietary/time-services', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,168 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ship/vpp>, 'path': 'vendor/qcom/proprietary/vpp', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '98-421-99'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,365 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/telephony-apps>, 'path': 'vendor/qcom/proprietary/telephony-apps', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,390 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/telephony-build>, 'path': 'vendor/qcom/proprietary/telephony-build', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '126-122'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,458 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/ts_firmware>, 'path': 'vendor/qcom/proprietary/ts_firmware', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,543 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom-proprietary/wfd>, 'path': 'vendor/qcom/proprietary/wfd', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '91'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,607 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: Modifying platform/vendor/qcom/art 794b8500f124be02f18a45b342dd0ea64a45afda device/qcom/art -> platform/vendor/qcom/art 585968341ea559119f54e1ef9929074979e86f7d device/qcom/art
+2026-11-18 06:14:44,626 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/blair>, 'path': 'device/qcom/blair', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,635 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/canoe>, 'path': 'device/qcom/canoe', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,644 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/kalama>, 'path': 'device/qcom/kalama', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,653 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/opensource/Qcbor>, 'path': 'vendor/qcom/opensource/Qcbor', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,704 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/opensource/audio-vibrator>, 'path': 'vendor/qcom/opensource/audio-vibrator', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,715 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/opensource/bt-external>, 'path': 'vendor/qcom/opensource/bt-external', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '615'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,785 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/opensource/datarmnet-ext>, 'path': 'vendor/qcom/opensource/datarmnet-ext', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '306-305'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,835 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/opensource/mink>, 'path': 'vendor/qcom/opensource/mink', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,886 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/opensource/tinyalsa>, 'path': 'vendor/qcom/opensource/tinyalsa', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,895 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/opensource/tinycompress>, 'path': 'vendor/qcom/opensource/tinycompress', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,904 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/opensource/video-qapi>, 'path': 'vendor/qcom/opensource/video-qapi', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,928 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/proprietary/qcc-tr-ui-src-ship>, 'path': 'vendor/qcom/proprietary/qcc-tr-ui-src-ship', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': '286'}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,937 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/sun>, 'path': 'device/qcom/sun', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,947 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: platform/vendor/qcom/taro>, 'path': 'device/qcom/taro', 'revision': 'refs/tags/AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:44,995 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: Modifying platform/vendor/semc/build/system-snapshot dcb28bce74ba0016a82ba575ea04d350ecbe798f vendor/semc/build/system-snapshot -> platform/vendor/semc/build/system-snapshot 07db786da9d11e34ca1dd38619a4d35bfda6d2b6 vendor/semc/build/system-snapshot
+2026-11-18 06:14:45,052 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: Modifying platform/vendor/semc/products/citrine 6c18099c94cfc4c51869c415dd637eac4f672d8a device/somc/citrine -> platform/vendor/semc/products/citrine 242b861fd9627f6c2225b244446f1b5f26f68b65 device/somc/citrine
+2026-11-18 06:14:45,263 [ERROR] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: {'project': <Project: toolchain/prebuilts/ndk/r27>, 'path': 'kernel_platform/prebuilts/ndk-r27', 'revision': 'refs/tags/AU_LINUX_KERNEL.PLATFORM.6.0.R1.00.00.00.194.079', 'copy_file': None, 'child_slug': ''}: MultipleObjectsReturned('get() returned more than one ManifestComponent -- it returned 2!')
+2026-11-18 06:14:45,856 [INFO] index_label_commits: platform/targetmanifest A17-CITRINE-BPF-261112-0221: All commits indexed already
+2026-11-18 06:14:46,081 [INFO] models: platform/targetmanifest A17-CITRINE-BPF-261112-0221: all:   13, commits:   13, sub:    0, app:    0
+2026-11-18 06:14:46,153 [WARNING] restapi: Requesting Gerrit: https://review.ptc.sony.co.jp/ GET projects/platform%2Fvendor%2Fqcom-proprietary%2Fprebuilt-hy11-art/commits/08d3fd5a37c16a67cc7b4a1585c28ca048ccb19a/files/AU_INFO.txt/content {}
+2026-11-18 06:14:46,542 [INFO] __init__: AU_INFO.txt says: AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128
+2026-11-18 06:14:46,738 [INFO] trace: Task explorer.tasks.process_label_completion[124b702f-3fd0-4f5a-be7b-fbe225de58c0] succeeded in 0.6534143690078054s: {'id': 582027, 'url': '/builds/platform/targetmanifest/A17-CITRINE-BPF-261112-0221'}
+2026-11-18 06:14:46,959 [INFO] models: platform/amssmanifest A17-CITRINE-SM7950-LA1.0-BPF-261110-0658: all: None, commits: None, sub:    0, app: None
+2026-11-18 06:14:47,184 [INFO] models: platform/qssimanifest A17-QSSI-BPF-261008-2001: all: None, commits: None, sub:    0, app: None
+2026-11-18 06:14:47,189 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: Adding sublabel commits
+2026-11-18 06:14:47,381 [INFO] indexing: [0/1]    1 commits from platform/vendor/qcom/art
+2026-11-18 06:14:47,457 [INFO] indexing: [0/2]    2 commits from platform/vendor/semc/products/citrine
+2026-11-18 06:14:50,522 [INFO] indexing: [0/2]    2 commits from platform/targetmanifest
+2026-11-18 06:14:52,170 [INFO] indexing: [0/2]    2 commits from platform/vendor/semc/build/system-snapshot
+2026-11-18 06:14:52,196 [WARNING] git: Error reading <Repo at '/home/hudsonslave/workspace/****/run_commands/repository/platform/vendor/sony/prebuilts/vm-images.git'> 0000000000000000000000000000000000000000: 'Revision not found'
+2026-11-18 06:14:52,265 [INFO] indexing: [0/14]   14 commits from platform/vendor/sony/prebuilts/vm-images
+2026-11-18 06:14:52,317 [INFO] indexing: Failed components: 
+2026-11-18 06:14:52,703 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261112-0625: composition git platform/vendor/semc/build/composition-config is not in manifest
+2026-11-18 06:14:52,705 [INFO] index_boot_packages: A17-CITRINE-BPF-261112-0625: All boot packages up-to-date
+2026-11-18 06:14:53,507 [INFO] models: platform/systemmanifest A17-CITRINE-BPF-261112-0625: all:   23, commits:    2, sub:   21, app:    0
+2026-11-18 06:14:56,897 [WARNING] restapi: Requesting Gerrit: https://review.ptc.sony.co.jp/ GET projects/platform%2Fvendor%2Fqcom-proprietary%2Fprebuilt-hy11-qssi/commits/f9a7b07f54a616e37005b36f40f1b1d609671702/files/AU_INFO.txt/content {}
+2026-11-18 06:14:57,189 [INFO] __init__: AU_INFO.txt says: AU_LINUX_ANDROID_LA.QSSI.17.0.R1.11.00.00.1421.113
+2026-11-18 06:14:57,523 [INFO] trace: Task explorer.tasks.process_label_completion[5f04376a-f6dd-4e5c-a381-aaa4f57b5dd2] succeeded in 4.012287053003092s: {'id': 581862, 'url': '/builds/platform/systemmanifest/A17-CITRINE-BPF-261112-0625'}
+2026-11-18 06:14:57,761 [INFO] index_label_commits: platform/systemmanifest A17-CITRINE-BPF-261118-0507: All commits indexed already
+2026-11-18 06:14:58,001 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261118-0507: decoupled git platform/vendor/semc/build/android-packages is not in manifest
+2026-11-18 06:14:58,011 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261118-0507: decoupled git platform/vendor/semc/build/composition-config-packages is not in manifest
+2026-11-18 06:14:58,334 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261118-0507: decoupled git platform/vendor/semc/build/android-mssi-packages is not in manifest
+2026-11-18 06:14:58,336 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261118-0507: decoupled git platform/vendor/semc/build/android-vendor-packages is not in manifest
+2026-11-18 06:14:58,338 [INFO] index_sublabels: platform/systemmanifest A17-CITRINE-BPF-261118-0507 A17-CITRINE-SM7950-LA1.0-BPF-261110-0658: Sublabel up-to-date
+2026-11-18 06:14:58,340 [INFO] index_sublabels: platform/systemmanifest A17-CITRINE-BPF-261118-0507 A17-QSSI-BPF-261008-2001: Sublabel up-to-date
+2026-11-18 06:14:58,597 [INFO] index_sublabels: platform/targetmanifest A17-CITRINE-BPF-261112-0221 build-metadata-android-target
+2026-11-18 06:14:59,418 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: 1480 projects
+2026-11-18 06:14:59,423 [INFO] indexing: platform/targetmanifest A17-CITRINE-BPF-261112-0221: All projects indexed already
+2026-11-18 06:14:59,427 [INFO] index_label_commits: platform/targetmanifest A17-CITRINE-BPF-261112-0221: All commits indexed already
+2026-11-18 06:14:59,653 [INFO] models: platform/targetmanifest A17-CITRINE-BPF-261112-0221: all:   13, commits:   13, sub:    0, app:    0
+2026-11-18 06:14:59,726 [WARNING] restapi: Requesting Gerrit: https://review.ptc.sony.co.jp/ GET projects/platform%2Fvendor%2Fqcom-proprietary%2Fprebuilt-hy11-art/commits/08d3fd5a37c16a67cc7b4a1585c28ca048ccb19a/files/AU_INFO.txt/content {}
+2026-11-18 06:14:59,920 [INFO] __init__: AU_INFO.txt says: AU_LINUX_ANDROID_LA.VENDOR.17.6.0.R1.11.00.00.1420.128
+2026-11-18 06:15:00,130 [INFO] trace: Task explorer.tasks.process_label_completion[a3818ca7-d498-4385-b5ee-ae92d29d28d5] succeeded in 0.47292050000396557s: {'id': 582027, 'url': '/builds/platform/targetmanifest/A17-CITRINE-BPF-261112-0221'}
+2026-11-18 06:15:00,353 [INFO] models: platform/amssmanifest A17-CITRINE-SM7950-LA1.0-BPF-261110-0658: all: None, commits: None, sub:    0, app: None
+2026-11-18 06:15:00,576 [INFO] models: platform/qssimanifest A17-QSSI-BPF-261008-2001: all: None, commits: None, sub:    0, app: None
+2026-11-18 06:15:00,581 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261118-0507: Adding sublabel commits
+2026-11-18 06:15:00,978 [INFO] indexing: platform/systemmanifest A17-CITRINE-BPF-261118-0507: composition git platform/vendor/semc/build/composition-config is not in manifest
+2026-11-18 06:15:00,980 [INFO] index_boot_packages: A17-CITRINE-BPF-261118-0507: All boot packages up-to-date
+2026-11-18 06:15:01,739 [INFO] models: platform/systemmanifest A17-CITRINE-BPF-261118-0507: all:    7, commits:    7, sub:    0, app:    0
+2026-11-18 06:15:05,040 [WARNING] restapi: Requesting Gerrit: https://review.ptc.sony.co.jp/ GET projects/platform%2Fvendor%2Fqcom-proprietary%2Fprebuilt-hy11-qssi/commits/f9a7b07f54a616e37005b36f40f1b1d609671702/files/AU_INFO.txt/content {}
+2026-11-18 06:15:05,260 [INFO] __init__: AU_INFO.txt says: AU_LINUX_ANDROID_LA.QSSI.17.0.R1.11.00.00.1421.113
+2026-11-18 06:15:05,591 [INFO] trace: Task explorer.tasks.process_label_completion[37ce1aec-f9ba-4cf2-b744-da28518b6c68] succeeded in 3.848058436997235s: {'id': 582079, 'url': '/builds/platform/systemmanifest/A17-CITRINE-BPF-261118-0507'}
++ read line
++ echo '---- failed_commands: '
+---- failed_commands: 
++ cat failed_commands
+++ wc -l
++ exit 0
+Finished: SUCCESS
+
+
+]
