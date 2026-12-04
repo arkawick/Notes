@@ -1,0 +1,6 @@
+Update CMWEB Jenkins job jjb templates with label names changes etc. 
+
+as a part of ubuntu22 to ubuntu24 migration
+
+
+refer also Tickets\Python 3.12 make install failure - Claude.pdf
